@@ -1,0 +1,13 @@
+.git
+.next
+node_modules
+.env*
+.codex
+.agents
+.aws
+qa
+coverage
+*.log
+*.tsbuildinfo
+My Photo.jpeg
+Mohamed_Kassab_AI_Engineer_CV.pdf
