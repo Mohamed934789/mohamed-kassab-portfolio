@@ -48,7 +48,7 @@ The monogram favicon is `src/app/icon.svg`. The social preview is generated loca
 
 ## GitHub ownership and Vercel
 
-This project has not been pushed or published. When you decide to publish:
+The site is live at https://mohamed-kassab-portfolio.vercel.app via the authenticated Vercel CLI. GitHub upload and automatic deployment from Git are pending account authorization. See `DEPLOYMENT.md` for the verified release state. To complete Git integration:
 
 1. Create a GitHub repository in your own account.
 2. Initialize Git here if necessary (`git init`), review `.gitignore`, and commit the source, `public/` assets, package lock, and configuration. The original root photo/CV are retained; the deployable copies are in `public/`.
