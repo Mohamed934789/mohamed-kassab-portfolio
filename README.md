@@ -42,20 +42,15 @@ Edit `src/app/globals.css` for the visual system. Tokens at the top control the 
 
 ## SEO and domain configuration
 
-No domain is assumed. Copy `.env.example` to `.env.local` and set `SITE_URL` to your real HTTPS origin after deployment. Set the same variable in Vercel. It controls canonical metadata, Open Graph URL, sitemap entries, and the robots sitemap reference. Without it, the sitemap is intentionally empty and there is no fictional canonical URL. Restart/rebuild after changes. No secrets or API keys are needed.
+On Vercel, the assigned production URL automatically supplies the canonical metadata, Open Graph URL, sitemap, and robots sitemap reference. No API keys are needed. For a custom domain, set SITE_URL to the real HTTPS origin and redeploy. Locally, SITE_URL is optional; without an origin, no canonical URL is invented.
 
 The monogram favicon is `src/app/icon.svg`. The social preview is generated locally by `src/app/opengraph-image.tsx`. Main metadata is in `layout.tsx` and uses `profile.seo`.
 
 ## GitHub ownership and Vercel
 
-The site is live at https://mohamed-kassab-portfolio.vercel.app via the authenticated Vercel CLI. GitHub upload and automatic deployment from Git are pending account authorization. See `DEPLOYMENT.md` for the verified release state. To complete Git integration:
+The site is live at https://mohamed-kassab-portfolio.vercel.app.
 
-1. Create a GitHub repository in your own account.
-2. Initialize Git here if necessary (`git init`), review `.gitignore`, and commit the source, `public/` assets, package lock, and configuration. The original root photo/CV are retained; the deployable copies are in `public/`.
-3. Add your repository as the Git remote and push after reviewing the files. Do not commit `.env.local`, `node_modules`, or `.next`.
-4. In Vercel, import that repository. Select the Next.js preset, use the repository root, and keep the default build/output settings. Set `SITE_URL` to the actual assigned deployment origin, then redeploy.
-5. To use a custom domain later, add it in Vercel’s project domain settings, follow the DNS records Vercel supplies, and update `SITE_URL` to that domain. No domain purchase is required to use Vercel’s assigned URL.
-6. For future updates, edit the data/assets, run the checks above, commit, and push. Vercel rebuilds the connected production branch automatically; other branches can receive preview deployments.
+Source repository: https://github.com/Mohamed934789/mohamed-kassab-portfolio. The main branch is connected to the existing Vercel project. For future updates, edit the source, run the checks above, commit, and push. See DEPLOYMENT.md for the verified release state and local OneDrive build workaround.
 
 ## Honest content and verification
 
