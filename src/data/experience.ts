@@ -2,9 +2,9 @@ export const experience = [
   {
     organization: "GCI World 2026, The University of Tokyo",
     role: "Selected participant, Matsuo-Iwasawa Laboratory",
-    date: "Sep 2026 – Present",
+    date: "Sep 2026 – Dec 2026",
     note: "International AI and data science program: machine learning, model evaluation, competitions and a business-focused final assignment.",
-    current: true,
+    current: false,
   },
   {
     organization: "Samsung Innovation Campus",
