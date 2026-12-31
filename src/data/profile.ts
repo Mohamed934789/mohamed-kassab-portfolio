@@ -1,20 +1,20 @@
 export const profile = {
   name: "Mohamed Kassab",
+  firstName: "Mohamed",
+  lastName: "Kassab",
   initials: "MK",
-  portraitCaption: "AI / EGYPT",
-  role: "AI Engineering / Generative AI",
-  disciplines: ["AI Engineering", "Generative AI", "LLM Applications"],
-  status: "Final-year AI student · Egypt",
-  headline: ["Building intelligence.", "Making it matter."],
+  role: "AI Engineer",
+  focusLine: "Generative AI & LLM systems",
+  status: "Final-year AI student, Egypt",
+  availability: "Open to AI engineering roles",
   intro:
-    "Turning ideas into practical AI applications. Exploring the space between language models, intelligent agents, and real-world impact.",
-  aboutTitle: "Curiosity, engineered into something useful.",
-  about: [
-    "I’m Mohamed, an Artificial Intelligence student at Kafrelsheikh University. I’m interested in what happens when AI moves from an experiment into something people can actually use.",
-    "My work spans machine learning, LLM-powered applications, retrieval pipelines, and intelligent agents. I enjoy connecting the pieces: designing systems, exploring their limits, and refining the experience.",
-  ],
-  portrait: "/mohamed-kassab.jpeg",
-  portraitAlt: "Mohamed Kassab",
+    "I build AI that shows its evidence: document intelligence, retrieval pipelines and tool-calling agents, taken from the first PDF to a working API.",
+  aboutLead:
+    "I’m Mohamed, a final-year Artificial Intelligence student at Kafrelsheikh University. I’m interested in what happens when AI moves from an experiment into something people can actually use.",
+  aboutBody:
+    "I work end to end: document pipelines, retrieval design, evaluation, and the API around it. I like connecting the pieces, finding their limits, and refining the experience until it holds up.",
+  quote: "Intelligence, with intention.",
+  portraitAlt: "Mohamed Kassab in a dark suit and loosened tie",
   email: "m.kassab934@gmail.com",
   phone: "+20 1001399035",
   phoneHref: "+201001399035",
@@ -25,60 +25,32 @@ export const profile = {
   instagram: "https://www.instagram.com/mohamedkassabb",
   twitter: "https://x.com/Mohamed1Kassab",
   resume: "/resume.pdf",
-  resumeEnabled: true,
-  focus: [
-    "Generative AI",
-    "LLM Engineering",
-    "Advanced RAG",
-    "AI Agents",
-    "Workflow Orchestration",
-    "LLM Application Development",
-  ],
-  focusIntro:
-    "Learning by building. Right now, I’m exploring how retrieval, reasoning, and tools come together in useful AI systems.",
-  contactEyebrow: "Have an interesting idea or opportunity?",
-  contactTitle: "Let’s build something meaningful.",
+  resumeFile: "Mohamed-Kassab-Junior-AI-Engineer-CV.pdf",
+  education: {
+    school: "Kafrelsheikh University",
+    degree: "Bachelor’s Degree in Artificial Intelligence",
+    dates: "2023 – 2027 (expected)",
+    gpa: "3.55 / 4.00",
+  },
   seo: {
-    title: "Mohamed Kassab | AI Engineer & Generative AI Developer",
+    title: "Mohamed Kassab | AI Engineer, Generative AI & LLM Systems",
     description:
-      "Explore Mohamed Kassab’s AI engineering portfolio, featuring Generative AI, LLM applications, RAG systems, AI Agents, and Machine Learning projects.",
+      "Portfolio of Mohamed Kassab, AI engineer building document intelligence, RAG systems, tool-calling agents and NLP classifiers with Python, FastAPI and LangChain.",
   },
 };
-export const copy = {
-  explore: "Explore my work",
-  connect: "Let’s connect",
-  download: "Download CV",
-  resumeMissing: "CV coming soon",
-  about: "A little about me",
-  projects: "Selected work",
-  projectsTitle: "Ideas, put to work.",
-  projectsIntro:
-    "A selection of systems I’m building, questions I’m exploring, and problems I’m learning to solve.",
-  skills: "The toolkit",
-  skillsTitle: "Different tools. One engineering mindset.",
-  skillsIntro:
-    "The technologies I use to move from an idea to a working system.",
-  journey: "Experience & education",
-  journeyTitle: "Always a work in progress.",
-  focus: "On my radar",
-  focusTitle: "The next question is always the interesting one.",
-  contact: "Start a conversation",
-  socialTitle: "Find me elsewhere",
-  whatsappCta: "Chat on WhatsApp",
-  signature: "Intelligence, with intention.",
-  repo: "View repository",
-  demo: "Live demo",
-  details: "Explore project",
-  close: "Close project details",
-  illustration: "Concept visualization",
-  reported: "Reported project results",
-  copyEmail: "Copy email",
-  copied: "Email copied",
-  copyFailed: "Copy unavailable. Please use the email link.",
-  backTop: "Back to top",
-  footer: "Built with curiosity. Crafted with intention.",
-  menu: "Open navigation",
-  closeMenu: "Close navigation",
-  scroll: "Scroll to discover",
-  all: "All work",
-};
+
+/** The three beats of the scroll sequence inside the eye. */
+export const phases = [
+  {
+    word: "Data",
+    line: "Arabic tender PDFs. 17,880 job postings. Messy, unstructured, real.",
+  },
+  {
+    word: "Reasoning",
+    line: "Retrieval, verification and tool-calling loops that can point to their sources.",
+  },
+  {
+    word: "Action",
+    line: "APIs, reports and agents that finish the job.",
+  },
+];

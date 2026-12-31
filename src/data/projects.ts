@@ -1,68 +1,116 @@
+export type DemoId = "tenders" | "rag" | "agent" | "detector";
+export type Shot = { src: string; alt: string; width: number; height: number; caption: string };
 export type Project = {
   id: string;
   title: string;
   category: string;
   summary: string;
-  description: string;
+  points: string[];
   tags: string[];
   repository: string;
-  status?: string;
-  visual: "tender" | "rag" | "agent" | "detector";
-  preview?: string;
-  demo?: string;
+  context?: string;
+  demo: DemoId;
+  shot?: Shot;
+  film?: Shot;
+  live?: string;
   metrics?: { label: string; value: string }[];
 };
+
 export const projects: Project[] = [
   {
     id: "01",
-    title: "TenderProof AI",
-    category: "Applied AI",
-    summary: "From tender complexity to evidence-backed clarity.",
-    description:
-      "An AI-powered tender intelligence and eligibility verification project focused on Egyptian tender documents, company documentation, requirement analysis, and evidence-backed eligibility assessment.",
-    tags: ["Document Intelligence", "Eligibility Analysis", "Applied AI"],
-    repository: "https://github.com/Mohamed934789/TenderProof-Core",
-    status: "In development",
-    visual: "tender",
+    title: "Munaqasa AI",
+    category: "Multi-agent platform for public tenders",
+    summary:
+      "Finds open Egyptian tenders that fit a company, reads the booklet condition by condition, and drafts a technical offer that only claims what the documents prove.",
+    points: [
+      "Four agents search, analyse, write and review. They read and suggest; code decides every status.",
+      "Every condition keeps its exact wording and page. Anything unproven becomes a “to confirm” gap, never an invented fact.",
+    ],
+    tags: ["Python", "FastAPI", "OpenAI API", "Multi-agent", "SQLite", "Arabic + English"],
+    repository: "https://github.com/Mohamed934789/munaqasa-ai",
+    live: "https://munaqasa-ai-pink.vercel.app",
+    context: "Designed and built end to end",
+    demo: "tenders",
+    film: {
+      src: "/projects/munaqasa-film.mp4",
+      alt: "/projects/munaqasa-film.webp",
+      width: 1280,
+      height: 720,
+      caption: "Munaqasa AI, the 50-second film.",
+    },
+    metrics: [
+      { label: "conditions read from one booklet", value: "182" },
+      { label: "cited to the exact page", value: "99.5%" },
+    ],
   },
   {
     id: "02",
     title: "RAG Document Q&A",
-    category: "Generative AI",
-    summary: "Your documents. Connected to answers.",
-    description:
-      "A document question-answering application built using Retrieval-Augmented Generation, semantic retrieval, embeddings, ChromaDB, OpenAI embeddings, Python, and FastAPI.",
-    tags: ["Python", "FastAPI", "ChromaDB", "OpenAI Embeddings", "RAG"],
+    category: "Retrieval-augmented generation",
+    summary:
+      "Give it a PDF, ask a question, get an answer grounded in the document. If the answer isn’t there, it says so.",
+    points: [
+      "Modular pipeline for cleaning, chunking, embedding and semantic retrieval over ChromaDB.",
+      "Indexing and question-answering endpoints in FastAPI, packaged with Docker.",
+    ],
+    tags: ["Python", "LangChain", "ChromaDB", "OpenAI API", "FastAPI", "Docker"],
     repository: "https://github.com/Mohamed934789/rag-doc-qa",
-    visual: "rag",
+    demo: "rag",
   },
   {
     id: "03",
-    title: "Signal — AI Agent",
-    category: "AI Agents",
-    summary: "Exploring the connection between reasoning and action.",
-    description:
-      "An AI agent project exploring LLM-powered workflows, task execution, tool integration, and workflow orchestration.",
-    tags: ["LLMs", "AI Agents", "Tool Integration", "Orchestration"],
+    title: "Signal",
+    category: "Streaming AI agent",
+    summary:
+      "An agent that thinks out loud. You see which tool it picks, what it found, and only then the answer.",
+    points: [
+      "Hand-built tool-calling loop with a bounded iteration count, no AgentExecutor shortcut.",
+      "Tools run in parallel with asyncio while tokens stream to the browser over Server-Sent Events.",
+    ],
+    tags: ["Python", "LangChain", "FastAPI", "asyncio", "SSE", "Next.js"],
     repository: "https://github.com/Mohamed934789/signal-ai-agent",
-    visual: "agent",
+    demo: "agent",
+    shot: {
+      src: "/projects/signal.webp",
+      alt: "Signal home screen asking: What do you want to know?",
+      width: 1500,
+      height: 708,
+      caption: "Signal, running in the browser.",
+    },
   },
   {
     id: "04",
     title: "Fake Job Detector",
-    category: "Machine Learning",
-    summary: "Finding the signals behind fraudulent job postings.",
-    description:
-      "A Machine Learning and NLP application for detecting fraudulent job postings using the EMSCAD dataset.",
-    tags: ["Machine Learning", "NLP", "EMSCAD"],
+    category: "NLP classification",
+    summary:
+      "Scores a job posting for fraud with four models and a fifth that learns when to trust each of them.",
+    points: [
+      "Trained and tested on 17,880 EMSCAD postings, only 866 of them fraudulent.",
+      "Stacking ensemble chosen after comparing five approaches, including DistilBERT embeddings.",
+    ],
+    tags: ["Python", "scikit-learn", "XGBoost", "TF-IDF", "Streamlit"],
     repository: "https://github.com/Mohamed934789/fake-job-detector",
-    visual: "detector",
+    demo: "detector",
     metrics: [
-      { label: "Accuracy", value: "98.7%" },
+      { label: "F1", value: "85.0%" },
       { label: "Precision", value: "95.0%" },
       { label: "Recall", value: "76.9%" },
-      { label: "F1-score", value: "85.0%" },
-      { label: "ROC-AUC", value: "0.983" },
     ],
+  },
+];
+
+export const moreProjects = [
+  {
+    title: "Banking ETL Pipeline",
+    line: "Transactions through HDFS and PySpark into a Snowflake star schema, scheduled by Airflow.",
+    href: "https://github.com/Mohamed934789/-Banking-Transactions-ETL-Pipeline",
+    action: "Repository",
+  },
+  {
+    title: "AI Multi-Model Assistant",
+    line: "Text, summaries, sentiment and image captions behind one router, using OpenAI and Hugging Face.",
+    href: "https://github.com/Mohamed934789/AI-Multi-Model-Assistant",
+    action: "Repository",
   },
 ];

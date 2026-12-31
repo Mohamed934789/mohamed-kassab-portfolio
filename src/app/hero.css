@@ -1,0 +1,53 @@
+/* Hero and the scroll sequence through the eye. Geometry matches EYE in hero.tsx. */
+.hero { height: 640vh; }
+.hero-stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; background: radial-gradient(75% 85% at 56% 42%, #2a0d11 0%, #190a0d 38%, rgba(11, 11, 14, 0) 78%), var(--bg); }
+.hero-word { position: absolute; inset: 11svh 0 auto; text-align: center; font: 400 min(33.6vw, 74svh)/1.06 var(--display); text-transform: uppercase; white-space: nowrap; transform-origin: 50% 42%; will-change: transform; }
+.hero-word span { display: inline-block; background: linear-gradient(#c12a33 8%, #8a1a22 42%, #3a0d12 74%, #160709 94%); background-clip: text; -webkit-background-clip: text; color: transparent; }
+.hero-person { position: absolute; bottom: 0; height: 90svh; aspect-ratio: 814 / 1056; left: 50%; margin-left: calc(90svh * 0.771 * -0.56); transform-origin: 50.74% 24.62%; will-change: transform; }
+.hero-person-in { position: absolute; inset: 0; mask-image: linear-gradient(#000 66%, transparent 97%), linear-gradient(90deg, transparent 1%, #000 21%); mask-composite: intersect; }
+.hero-person img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.photo-light { --l: 0.72; opacity: var(--l); }
+.js .built .photo-base { animation: develop 1.5s 0.15s both; }
+.js .built .photo-light { animation: lamp 1.1s 0.75s backwards; }
+@keyframes develop { from { filter: grayscale(1) brightness(0.7) contrast(1.15); } to { filter: grayscale(0) brightness(1) contrast(1); } }
+@keyframes lamp { 0% { opacity: 0; } 18% { opacity: 0.6; } 26% { opacity: 0.05; } 44% { opacity: 0.75; } 54% { opacity: 0.2; } }
+
+.hero-left { position: absolute; left: max(32px, 50vw - 660px); bottom: 15svh; width: min(400px, 34vw); }
+.hero-hi { display: block; width: fit-content; font: 600 clamp(34px, 3.1vw, 50px)/1 var(--hand); transform: rotate(-5deg); margin-bottom: 2px; }
+.hero-name { display: block; width: fit-content; font: 400 clamp(62px, 7vw, 116px)/1 var(--display); text-transform: uppercase; }
+.hero-name i { color: var(--hot); font-style: normal; }
+.hero-role { width: fit-content; margin-top: 12px; font: 400 clamp(20px, 1.75vw, 27px)/1.18 var(--display); text-transform: uppercase; letter-spacing: 0.01em; color: var(--hot); }
+.hero-intro { margin-top: 16px; font-size: 16px; line-height: 1.6; color: #dedad5; }
+.hero-cta { display: flex; gap: 12px; margin-top: 24px; }
+.hero-right { position: absolute; right: max(32px, 50vw - 660px); bottom: 15svh; width: 206px; }
+.hero-status { display: flex; align-items: center; gap: 9px; font-size: 14px; font-weight: 600; padding-bottom: 20px; }
+.dot { width: 8px; height: 8px; border-radius: 50%; background: #39d98a; flex: none; animation: ping 2.4s infinite; }
+@keyframes ping { from { box-shadow: 0 0 0 0 rgba(57, 217, 138, 0.5); } 70%, to { box-shadow: 0 0 0 10px rgba(57, 217, 138, 0); } }
+.hero-stats div { display: flex; flex-direction: column-reverse; padding: 14px 0; border-top: 1px solid var(--line); }
+.hero-stats dd { font: 400 44px/1.05 var(--display); }
+.hero-stats dt { font-size: 13.5px; line-height: 1.4; color: #cfcbc6; }
+.hero-foot { position: absolute; inset: auto max(32px, 50vw - 660px) 24px; display: flex; justify-content: space-between; align-items: center; font-size: 14px; font-weight: 600; }
+.hero-foot span, .hero-foot a { display: flex; align-items: center; gap: 10px; }
+.hero-foot a:hover { color: var(--hot); }
+.ring { display: grid; place-items: center; width: 34px; height: 34px; border: 1.5px solid var(--hot); border-radius: 50%; color: var(--hot); }
+.ring svg { rotate: 90deg; }
+
+.dive { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; visibility: hidden; }
+.dive[data-fallback] { background: radial-gradient(circle, #2a0d11, #0b0b0e 70%); }
+@keyframes spin { to { transform: rotate(360deg); } }
+.phases { position: absolute; inset: 0; pointer-events: none; }
+.phase { --in: 1; --out: 0; position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: flex-end; padding: 0 max(32px, 50vw - 660px) 13svh; opacity: 0; visibility: hidden; }
+.phase h2 { width: fit-content; font: 400 min(17.5vw, 36svh)/0.98 var(--display); text-transform: uppercase; transform: translate3d(calc(var(--in) * -6vw), 0, 0) scale(calc(1 + var(--out) * 0.5)); transform-origin: 0 100%; }
+.phase:nth-child(1) h2 { color: #dce9ff; }
+.phase:nth-child(2) h2 { background: linear-gradient(90deg, #7fb3ff, #dc3d43 78%); background-clip: text; -webkit-background-clip: text; color: transparent; }
+.phase:nth-child(3) h2 { color: #dd3f46; }
+.phase p { max-width: 31ch; text-wrap: balance; margin-top: 14px; font-size: clamp(18px, 1.7vw, 25px); line-height: 1.4; font-weight: 600; transform: translate3d(calc(var(--in) * 5vw), 0, 0); }
+.phase-meter { position: absolute; right: 34px; top: 28%; height: 44%; width: 2px; background: rgba(255, 255, 255, 0.18); opacity: 0; }
+.phase-meter i { display: block; height: 100%; background: var(--hot); transform-origin: top; transform: scaleY(var(--p, 0)); }
+/* Sinks the lower half of the surname into the dark so the copy on top stays readable. */
+.hero-shade { position: absolute; inset: 0 0 auto; height: 100svh; background: linear-gradient(to top, var(--bg) 16%, rgba(11, 11, 14, 0.72) 36%, rgba(11, 11, 14, 0.25) 52%, rgba(11, 11, 14, 0) 68%); }
+/* The swarm steps aside while the camera is on the face and inside the eye. */
+.agents { transition: opacity 0.5s; }
+html[data-diving] .agents { opacity: 0; }
+/* A smooth 8x resample of the same pixels, faded in once the photo itself would look blocky. */
+.hero-person .photo-eye { inset: 17.045% auto auto 39.681%; width: 22.113%; height: 15.152%; opacity: 0; }

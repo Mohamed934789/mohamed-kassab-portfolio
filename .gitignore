@@ -18,3 +18,7 @@ Thumbs.db
 # Original personal assets are retained locally; deployable copies are in public/.
 /My Photo.jpeg
 /Mohamed_Kassab_AI_Engineer_CV.pdf
+
+# Exported social videos stay on this computer.
+/videos/
+desktop.ini

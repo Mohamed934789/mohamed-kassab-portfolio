@@ -1,32 +1,6 @@
 export const skills = [
-  { name: "Programming", symbol: "01", items: ["Python", "C++", "SQL"] },
-  {
-    name: "AI & Machine Learning",
-    symbol: "02",
-    items: [
-      "Machine Learning",
-      "Deep Learning",
-      "NLP",
-      "Scikit-learn",
-      "TensorFlow",
-    ],
-  },
-  {
-    name: "Generative AI",
-    symbol: "03",
-    items: [
-      "LLMs",
-      "RAG",
-      "AI Agents",
-      "Prompt Engineering",
-      "LangChain",
-      "LangGraph",
-    ],
-  },
-  {
-    name: "Backend & Data",
-    symbol: "04",
-    items: ["FastAPI", "ChromaDB", "Pandas", "NumPy", "SQL Server"],
-  },
-  { name: "Tools", symbol: "05", items: ["Git", "GitHub", "Docker"] },
+  { name: "Generative AI", items: ["RAG", "LLM tool calling", "AI agents", "LangChain", "LangGraph", "OpenAI API", "Prompt engineering"] },
+  { name: "Machine learning", items: ["scikit-learn", "TensorFlow", "NLP", "TF-IDF", "Ensembles", "Pandas", "NumPy"] },
+  { name: "Backend & tools", items: ["FastAPI", "Streamlit", "Docker", "Git", "GitHub"] },
+  { name: "Languages & data", items: ["Python", "SQL", "C++", "SQL Server", "ChromaDB"] },
 ];

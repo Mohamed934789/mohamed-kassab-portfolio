@@ -1,8 +1,6 @@
 export const navigation = [
-  { id: "home", label: "Home" },
+  { id: "work", label: "Work" },
   { id: "about", label: "About" },
-  { id: "projects", label: "Projects" },
-  { id: "experience", label: "Experience" },
-  { id: "skills", label: "Skills" },
+  { id: "journey", label: "Journey" },
   { id: "contact", label: "Contact" },
 ];

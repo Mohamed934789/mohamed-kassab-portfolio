@@ -1,0 +1,82 @@
+/* Overrides sit under `body` so they win over the base rules regardless of import order. */
+@media (max-height: 780px) and (min-width: 1001px) {
+  body .hero-intro { font-size: 15px; margin-top: 10px; }
+  body .hero-cta { margin-top: 16px; }
+  body .hero-stats div { padding: 9px 0; }
+  body .hero-stats dd { font-size: 34px; }
+  body .hero-left, body .hero-right { bottom: 13svh; }
+  body .hero-name { font-size: clamp(56px, 6vw, 88px); }
+  body .card { position: relative; top: 0; }
+}
+
+@media (max-width: 1000px) {
+  body .card { position: relative; top: 0; }
+  body .card-in { grid-template-columns: minmax(0, 1fr); min-height: 0; }
+  body .card-demo { border-left: 0; border-top: 1px solid var(--line); }
+  body .blueprint, body .about-top, body .toolkit { grid-template-columns: minmax(0, 1fr); gap: 36px; }
+  body .journey li { grid-template-columns: 160px 1fr; }
+  body .journey li > p { grid-column: 2; }
+  body .hero-right, body .contact-photo, body .hero-foot { display: none; }
+  body .hero-left { width: min(430px, 60vw); }
+}
+
+@media (max-width: 760px) {
+  body { font-size: 16px; }
+  body .wrap { width: calc(100% - 40px); }
+  body .nav { height: 60px; padding: 0 12px 0 20px; }
+  body .nav-talk { display: none; }
+  body .nav-toggle { display: grid; place-items: center; width: 48px; height: 48px; z-index: 2; }
+  body .nav-logo { z-index: 2; }
+  body .nav nav { position: fixed; inset: 0; height: 100dvh; background: var(--bg); flex-direction: column; justify-content: center; gap: 6px; padding: 0 24px; visibility: hidden; opacity: 0; transition: opacity 0.25s, visibility 0.25s; }
+  body .nav.open nav { visibility: visible; opacity: 1; }
+  body .nav nav a { font: 400 48px/1.15 var(--display); text-transform: uppercase; width: fit-content; opacity: 1; }
+
+  body .hero { height: 560vh; }
+  body .hero-word { top: 9svh; font-size: 33.4vw; }
+  body .hero-person { height: 68svh; margin-left: calc(68svh * 0.771 * -0.56); bottom: 23svh; }
+  body .hero-person-in { mask-image: linear-gradient(#000 48%, transparent 90%); mask-composite: add; }
+  body .hero-left { left: 20px; right: 20px; width: auto; bottom: 84px; }
+  body .hero-hi { font-size: 32px; }
+  body .hero-name { font-size: 19vw; }
+  body .hero-role { font-size: 19px; margin-top: 6px; }
+  body .hero-intro { font-size: 15px; line-height: 1.5; margin-top: 10px; }
+  body .hero-cta { margin-top: 16px; }
+  body .hero-foot { display: none; }
+  body .phase { padding: 0 20px 17svh; }
+  body .phase h2 { font-size: 20.5vw; }
+  body .phase-meter { right: 12px; }
+
+  body .head { flex-direction: column; align-items: start; gap: 16px; margin-bottom: 34px; }
+  body .work { padding-top: 90px; }
+  body .card-copy { padding: 24px 20px; }
+  body .card-demo { padding: 20px; }
+  body .radar-wrap, body .tools, body .detector, body .about-cards { grid-template-columns: minmax(0, 1fr); }
+  body .post p { min-height: 0; }
+  body .more a { grid-template-columns: 1fr; gap: 8px; padding: 22px 4px; }
+  body .blueprint { padding: 110px 0; }
+  body .journey { padding-top: 110px; }
+  body .journey li { grid-template-columns: 1fr; gap: 10px; padding: 26px 0; }
+  body .journey li > p { grid-column: 1; }
+  body .orbit { height: 400px; }
+  body .orbit span { font-size: 20px; }
+  body .edu, body .quote { padding: 26px; }
+  body .contact { padding-top: 120px; background: linear-gradient(var(--bg), rgba(11, 11, 14, 0) 28%), radial-gradient(130% 60% at 80% 45%, #5c151c 0%, #2c0d11 50%, rgba(11, 11, 14, 0) 100%); }
+  body .contact h2 { font-size: 16.5vw; }
+  body .contact-mail { font-size: 5.4vw; }
+  body .socials { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 20px; margin-top: 40px; }
+  body .dock { bottom: 12px; }
+  body .dock-bar { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+  body .agents, body .intro, body .glow, body .dive, body .phase-meter { display: none; }
+  body .hero { height: auto; }
+  body .hero-stage { position: relative; height: auto; }
+  body .hero-stage::before { content: ""; display: block; height: 100svh; }
+  body .hero-person { bottom: auto; top: 10svh; }
+  body .hero-left, body .hero-right { bottom: auto; top: 88svh; translate: 0 -100%; }
+  body .hero-foot { display: none; }
+  body .phases { position: relative; inset: auto; }
+  body .phase { position: relative; opacity: 1; visibility: visible; padding-block: 40px; --in: 0; }
+}

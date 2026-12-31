@@ -1,6 +1,6 @@
 # Mohamed Kassab — personal portfolio
 
-A content-driven Next.js App Router portfolio with TypeScript, Tailwind CSS, Motion, and Lucide icons. Original CSS artwork represents the projects; it is not a screenshot of their interfaces. The supplied portrait and real CV are included.
+A Next.js App Router portfolio that is built in front of the visitor by a swarm of cursor "agents". Scrolling moves through the portrait's eye into a WebGL scene (Three.js), then out to the projects.
 
 ## Run locally
 
@@ -22,23 +22,25 @@ npm start
 
 ## Edit the portfolio
 
-All portfolio copy is centralized in `src/data/`:
+All copy lives in `src/data/`:
 
-| File            | What to change                                                                                                           |
-| --------------- | ------------------------------------------------------------------------------------------------------------------------ |
-| `profile.ts`    | Name, hero and about copy, contact details, social links, current focus, SEO text, section headings and interface labels |
-| `projects.ts`   | Project titles, summaries, descriptions, categories, tags, status, repository, optional live demo and preview            |
-| `experience.ts` | Experience, roles, dates, education and GPA                                                                              |
-| `skills.ts`     | Skill groups and technologies                                                                                            |
-| `navigation.ts` | Navigation labels and section targets                                                                                    |
+| File | What to change |
+| --- | --- |
+| `profile.ts` | Name, hero and about copy, education, contact links, SEO, and the Data / Reasoning / Action lines |
+| `projects.ts` | Main projects (text, tags, repository, demo, optional real screenshot) and the shorter "Also built" list |
+| `experience.ts` | Experience, newest first; `current: true` highlights an entry |
+| `skills.ts` | Skill groups, shown both as a list and on the sphere |
 
-To add a project, add one object to the `projects` array with a unique `id`. Categories and filter buttons update automatically. Select `visual: 'tender'`, `'rag'`, `'agent'`, or `'detector'` for an abstract illustration. For a real preview, place an image in `public/projects/` and set `preview: '/projects/file.webp'`. A failed image falls back to the abstract artwork. Use local images; remote image hosts require explicit Next.js configuration. Add `demo: 'https://…'` only when a real demo exists. Add or remove `status` as needed. Optional `metrics` appear in the details dialog; only enter verified values.
+Replace `public/resume.pdf` to update the CV.
 
-Replace `public/mohamed-kassab.jpeg` to update the portrait, or change `profile.portrait` and `portraitAlt`. Replace `public/resume.pdf` to update your CV. The navigation uses that file with the download attribute. If removing the PDF, first set `resumeEnabled: false`; the UI then displays an unavailable CV state without a broken link.
+## How it works
 
-The `phoneHref` field is the international dialing number without spaces. The display `phone` can contain spaces. Email copying uses the browser Clipboard API on HTTPS or localhost and reports failure clearly if access is unavailable. No contact form or server is needed.
-
-Edit `src/app/globals.css` for the visual system. Tokens at the top control the palette. Responsive layouts cover mobile, tablet, and desktop. Motion is disabled for `prefers-reduced-motion`; native scrolling is preserved. Project dialogs use native modal focus containment, Escape dismissal, and return focus to their trigger.
+- `src/lib/agents.ts` draws a box around every element with a `data-build` attribute, then adds the `built` class. Values: `wipe`, `fade`, `pop`, `photo`. If JavaScript never starts, everything is shown.
+- `src/components/hero.tsx` drives the scroll sequence. `EYE` holds the iris position inside `public/media/portrait.webp`; update it if the portrait changes.
+- `src/lib/eye-pass.ts` draws the iris close-up. The photo has only about 19 pixels there, so the detail is generated, in the colour of the real eye.
+- `src/lib/neural-scene.ts` is the particle scene. It is loaded on demand and uses fewer particles on phones.
+- `portrait.webp` is the original photo with its background removed and exposure lifted. The red and blue edge light are separate layers, so the face itself is untouched.
+- `prefers-reduced-motion` turns off the agents, the 3D scene and smooth scrolling, and shows the same content as a normal page.
 
 ## SEO and domain configuration
 
@@ -52,8 +54,10 @@ The site is live at https://mohamed-kassab-portfolio.vercel.app.
 
 Source repository: https://github.com/Mohamed934789/mohamed-kassab-portfolio. The main branch is connected to the existing Vercel project. For future updates, edit the source, run the checks above, commit, and push. See DEPLOYMENT.md for the verified release state and local OneDrive build workaround.
 
-## Honest content and verification
+## Presenter mode
 
-The Samsung entry uses the supplied July 2026 start date. Other unspecified experience dates remain explicitly unconfirmed. The Microsoft Student Club role is former involvement. Fake Job Detector metrics are supplied reported results, not independently reproduced benchmarks. No live demos, clients, testimonials, or proficiency percentages are invented.
+Open `/?reel` to have the page play through itself in about 53 seconds. Add `=fast` (`/?reel=fast`) for a 40-second version. It hides the build controls and is meant for filming the screen. Timings are the `desktop` list in `src/components/reel.tsx`.
 
-Before each release, check the mobile menu, project filters, modal open/close and keyboard focus, copy email, real CV PDF, contact links, and external repository visibility. Validate at 360px, 768px, and desktop widths. No Lighthouse score is claimed without a measurement.
+## Honest content
+
+The four project demos are illustrations with sample data and are labelled that way. The "Real screenshot" buttons use an actual screenshot. The blueprint slider shows real Munaqasa AI screens running on the test data from its repository; `src/data/blueprints.json` holds the element boxes measured from those pages. Munaqasa AI figures come from the evaluation results in its repository, and Fake Job Detector figures are the reported test results from its own.
